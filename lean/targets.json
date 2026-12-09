@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200104-FB8F-HaslegraveBipartiteIndexGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every nonnegative integer $B$ there exists a finite simple bipartite graph $G$ such that $\\operatorname{dif}(G)-\\lceil\\operatorname{sum}(G)/2\\rceil>B$?",
+          "title": "Haslegrave’s Question 5.1 on the unbounded index gap in bipartite graphs",
+          "value": "The bipartite lower bound $\\operatorname{dif}(G)\\ge\\lceil\\operatorname{sum}(G)/2\\rceil$ allows a positive gap. Question 5.1 asks whether that gap can exceed every fixed bound within the class of bipartite graphs."
+        },
+        "zh": {
+          "statement": "是否对每个非负整数 $B$ 都存在有限简单二分图 $G$，使得 $\\operatorname{dif}(G)-\\lceil\\operatorname{sum}(G)/2\\rceil>B$？",
+          "title": "Haslegrave 关于二分图指标差是否无界的问题 5.1",
+          "value": "二分图满足下界 $\\operatorname{dif}(G)\\ge\\lceil\\operatorname{sum}(G)/2\\rceil$，且差值可以为正。本题询问仅在二分图类中，差值能否超过任意固定界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John Haslegrave"
+        ],
+        "locator": "§5, Question 5.1, printed p. 9 and PDF p. 9.",
+        "path": "README.md",
+        "prior_credit": "John Haslegrave posed Question 5.1 in the cited version. He cites Harrington et al. for a bipartite lower bound and an example of a tree with gap one. The cited TrureTuring theorem answers Question 5.1 affirmatively by providing finite bipartite tree witnesses for all natural bounds.",
+        "revision": "38d41bc10116effe9e0a6964d7cd03340e50c7bc",
+        "sha256": "25c41d657fc978b94bf4b49d4e88b0c842dbd49761ec0d0e84d6124b078a4280"
+      },
+      "state": "preparing",
+      "target_digest": "f1d45371b07bb138f9382fb856f312ea1664399707431fcc69d1125e4a9534c9"
+    }
+  }
 }
