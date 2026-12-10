@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every nonnegative integer $B$ there exists a finite simple bipartite graph $G$",
+      "id": "bounds-and-witness",
+      "lean_fragment": "∀ bound : ℕ, ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),\n    G.IsBipartite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{dif}(G)-\\lceil\\operatorname{sum}(G)/2\\rceil>B$",
+      "id": "strict-gap",
+      "lean_fragment": "bound < HaslegraveQ51.diffIndex G - (HaslegraveQ51.sumIndex G + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "injective vertex labelling $f\\colon V(G)\\to\\mathbb{Z}$",
+      "id": "injective-integer-labels",
+      "lean_fragment": "∃ k : ℕ, ∃ f : V → ℤ, Function.Injective f ∧ count f = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the edge $uv$ has sum label $f(u)+f(v)$",
+      "id": "edge-sum-label",
+      "lean_fragment": "exact (Finset.univ.filter (fun p : V × V => G.Adj p.1 p.2)).image\n    (fun p => f p.1 + f p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "difference label $|f(u)-f(v)|$",
+      "id": "edge-difference-label",
+      "lean_fragment": "exact (Finset.univ.filter (fun p : V × V => G.Adj p.1 p.2)).image\n    (fun p => (f p.2 - f p.1).natAbs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum index $\\operatorname{sum}(G)$ is the minimum number of distinct sum labels over all such labellings.",
+      "id": "sum-index",
+      "lean_fragment": "Nat.find (HaslegraveQ51.existsLabelCount (fun f => (HaslegraveQ51.edgeSums G f).card))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The difference index $\\operatorname{dif}(G)$ is the minimum number of distinct difference labels, taken independently over all such labellings.",
+      "id": "difference-index",
+      "lean_fragment": "Nat.find (HaslegraveQ51.existsLabelCount (fun f => (HaslegraveQ51.edgeDiffs G f).card))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38d41bc10116effe9e0a6964d7cd03340e50c7bc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement formalizes the two independent minima over injective integer vertex labellings and the strict unboundedness question. The fixed TrureTuring theorem exists_bipartite_tree_gap_gt gives a finite bipartite tree for every natural bound.",
+      "credit": "John Haslegrave posed Question 5.1. Section 1 credits Harrington and Wong for the sum index and Harrington and coauthors for the difference index. Section 5 attributes the bipartite lower bound and the gap-one tree to Harrington and coauthors. TrureTuring supplies the cited formal answer to Question 5.1.",
+      "motivation": "The bipartite lower bound places the difference index above or at the rounded half sum index. Question 5.1 asks whether the excess can exceed every fixed bound.",
+      "statement": "Is it true that for every nonnegative integer $B$ there exists a finite simple bipartite graph $G$ such that $\\operatorname{dif}(G)-\\lceil\\operatorname{sum}(G)/2\\rceil>B$?",
+      "title": "Haslegrave’s Question 5.1 on the unbounded index gap in bipartite graphs"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题分别在单射整数顶点标号上取两种最小值，并表达严格无界性。固定提交的 TrureTuring 定理 exists_bipartite_tree_gap_gt 对每个自然数界给出有限二分树。",
+      "credit": "John Haslegrave 提出问题 5.1。第 1 节将和指标归于 Harrington 与 Wong，将差指标归于 Harrington 等人。第 5 节将二分图下界与差值为一的树归于 Harrington 等人。TrureTuring 给出所引形式化解答。",
+      "motivation": "二分图的差指标至少为半和指标的上取整。问题 5.1 询问两者的差值能否严格超过每个固定的界。",
+      "statement": "是否对每个非负整数 $B$ 都存在有限简单二分图 $G$，使得 $\\operatorname{dif}(G)-\\lceil\\operatorname{sum}(G)/2\\rceil>B$？",
+      "title": "Haslegrave 关于二分图指标差是否无界的问题 5.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200104-FB8F-HaslegraveBipartiteIndexGap",
+  "review_scope": {
+    "boundary_cases": "The natural bound can be zero. Edgeless graphs give two zero indices. The ceiling formula works for both parities of the sum index.",
+    "correspondence": {
+      "conclusion": "For each nonnegative integer bound there is a finite simple bipartite graph whose difference index minus the ceiling of half its sum index strictly exceeds that bound.",
+      "correspondence": "The finite carrier and bipartiteness realize the source graph class. Two separate Nat.find expressions minimize the corresponding label counts. Adding one before natural division by two gives the ceiling, and the source bipartite lower bound makes the natural subtraction exact.",
+      "definitions": "Page 1 defines two edge label sets using sums and absolute differences of injective integer vertex labels. Their cardinalities are minimized independently.",
+      "hypotheses": "The source works with finite simple graphs and restricts Question 5.1 to bipartite graphs. The Lean witness carries all three conditions.",
+      "reviewer": "site-review-EF6_MUNDu14LJv5TPKu2GX4RMDKTabPtAV0N-1OWvIg",
+      "scope": "Question 5.1 concerns the absolute gap on finite simple bipartite graphs. The fixed upstream theorem at HaslegraveGap.lean lines 87–91 gives a tree for each bound. The solution retains the finite carrier, graph, bipartiteness and strict inequality.",
+      "source_statement": "Question 5.1 in Section 5, page 9 of arXiv:2104.06959v3 asks whether the difference index minus the ceiling of half the sum index is unbounded above on bipartite graphs."
+    },
+    "dependencies": "Target.lean imports Mathlib. The candidate Solution.lean imports HaslegraveGap at TrureTuring revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 and invokes exists_bipartite_tree_gap_gt. The upstream indices come from HaslegraveIndexCore.lean lines 38–77.",
+    "domains": "Bounds and label counts are natural numbers, and admissible vertex labels are integers. Natural bounds are cofinal among upper bounds, so they express unboundedness above.",
+    "nonvacuity": "Every finite carrier has an injective integer labelling. Each natural bound requires an actual graph witness whose gap is strictly larger.",
+    "preparer": "site-publication-38d41bc10116effe9e0a6964d7cd03340e50c7bc",
+    "reviewer": "site-review-EF6_MUNDu14LJv5TPKu2GX4RMDKTabPtAV0N-1OWvIg",
+    "source_sha256": "25c41d657fc978b94bf4b49d4e88b0c842dbd49761ec0d0e84d6124b078a4280",
+    "target_digest": "f1d45371b07bb138f9382fb856f312ea1664399707431fcc69d1125e4a9534c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John Haslegrave"
+    ],
+    "locator": "§5, Question 5.1, printed p. 9 and PDF p. 9.",
+    "path": "README.md",
+    "prior_credit": "John Haslegrave posed Question 5.1 in the cited version. He cites Harrington et al. for a bipartite lower bound and an example of a tree with gap one. The cited TrureTuring theorem answers Question 5.1 affirmatively by providing finite bipartite tree witnesses for all natural bounds.",
+    "revision": "38d41bc10116effe9e0a6964d7cd03340e50c7bc",
+    "sha256": "25c41d657fc978b94bf4b49d4e88b0c842dbd49761ec0d0e84d6124b078a4280"
+  },
+  "source_digest": "25c41d657fc978b94bf4b49d4e88b0c842dbd49761ec0d0e84d6124b078a4280",
+  "sources": {
+    "README.md": {
+      "sha256": "25c41d657fc978b94bf4b49d4e88b0c842dbd49761ec0d0e84d6124b078a4280"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The distinct sums of endpoint labels over the edges. -/\nnoncomputable def HaslegraveQ51.edgeSums {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (f : V → ℤ) : Finset ℤ := by\n  classical\n  exact (Finset.univ.filter (fun p : V × V => G.Adj p.1 p.2)).image\n    (fun p => f p.1 + f p.2)\n\n/-- The distinct absolute differences of endpoint labels over the edges. -/\nnoncomputable def HaslegraveQ51.edgeDiffs {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (f : V → ℤ) : Finset ℕ := by\n  classical\n  exact (Finset.univ.filter (fun p : V × V => G.Adj p.1 p.2)).image\n    (fun p => (f p.2 - f p.1).natAbs)\n\nprivate theorem HaslegraveQ51.existsLabelCount {V : Type*} [Fintype V]\n    (count : (V → ℤ) → ℕ) :\n    ∃ k : ℕ, ∃ f : V → ℤ, Function.Injective f ∧ count f = k := by\n  let e := Fintype.equivFin V\n  let f : V → ℤ := fun v => (e v).val\n  refine ⟨count f, f, ?_, rfl⟩\n  intro u v huv\n  change ((e u).val : ℤ) = ((e v).val : ℤ) at huv\n  exact e.injective (Fin.ext (Int.ofNat_inj.mp huv))\n\n/-- The minimum number of distinct edge sums over injective integer labellings. -/\nnoncomputable def HaslegraveQ51.sumIndex {V : Type*} [Fintype V]\n    (G : SimpleGraph V) : ℕ := by\n  classical\n  exact Nat.find (HaslegraveQ51.existsLabelCount (fun f => (HaslegraveQ51.edgeSums G f).card))\n\n/-- The minimum number of distinct absolute edge differences over injective integer labellings. -/\nnoncomputable def HaslegraveQ51.diffIndex {V : Type*} [Fintype V]\n    (G : SimpleGraph V) : ℕ := by\n  classical\n  exact Nat.find (HaslegraveQ51.existsLabelCount (fun f => (HaslegraveQ51.edgeDiffs G f).card))\n\n/-- Haslegrave's Question 5.1 in arXiv:2104.06959v3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ bound : ℕ, ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),\n    G.IsBipartite ∧ bound < HaslegraveQ51.diffIndex G - (HaslegraveQ51.sumIndex G + 1) / 2\n",
+    "state": "preparing",
+    "target_digest": "f1d45371b07bb138f9382fb856f312ea1664399707431fcc69d1125e4a9534c9"
+  },
+  "target_id": "proposition"
+}

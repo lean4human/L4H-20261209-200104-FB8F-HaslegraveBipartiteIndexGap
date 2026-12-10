@@ -24,6 +24,30 @@
           "value": "二分图满足下界 $\\operatorname{dif}(G)\\ge\\lceil\\operatorname{sum}(G)/2\\rceil$，且差值可以为正。本题询问仅在二分图类中，差值能否超过任意固定界。"
         }
       },
+      "review": {
+        "boundary_cases": "The natural bound can be zero. Edgeless graphs give two zero indices. The ceiling formula works for both parities of the sum index.",
+        "correspondence": {
+          "conclusion": "For each nonnegative integer bound there is a finite simple bipartite graph whose difference index minus the ceiling of half its sum index strictly exceeds that bound.",
+          "correspondence": "The finite carrier and bipartiteness realize the source graph class. Two separate Nat.find expressions minimize the corresponding label counts. Adding one before natural division by two gives the ceiling, and the source bipartite lower bound makes the natural subtraction exact.",
+          "definitions": "Page 1 defines two edge label sets using sums and absolute differences of injective integer vertex labels. Their cardinalities are minimized independently.",
+          "hypotheses": "The source works with finite simple graphs and restricts Question 5.1 to bipartite graphs. The Lean witness carries all three conditions.",
+          "reviewer": "site-review-EF6_MUNDu14LJv5TPKu2GX4RMDKTabPtAV0N-1OWvIg",
+          "scope": "Question 5.1 concerns the absolute gap on finite simple bipartite graphs. The fixed upstream theorem at HaslegraveGap.lean lines 87–91 gives a tree for each bound. The solution retains the finite carrier, graph, bipartiteness and strict inequality.",
+          "source_statement": "Question 5.1 in Section 5, page 9 of arXiv:2104.06959v3 asks whether the difference index minus the ceiling of half the sum index is unbounded above on bipartite graphs."
+        },
+        "dependencies": "Target.lean imports Mathlib. The candidate Solution.lean imports HaslegraveGap at TrureTuring revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 and invokes exists_bipartite_tree_gap_gt. The upstream indices come from HaslegraveIndexCore.lean lines 38–77.",
+        "domains": "Bounds and label counts are natural numbers, and admissible vertex labels are integers. Natural bounds are cofinal among upper bounds, so they express unboundedness above.",
+        "evidence": {
+          "audit_sha256": "2777fa4d1424998de592139ee3a92698f2e3737587f440dd67c43a3cb2096e39",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a5920123c13bd8aaabfa7b8fc2b40502d0c31c98dcfd333e3be50f0822e59cf"
+        },
+        "nonvacuity": "Every finite carrier has an injective integer labelling. Each natural bound requires an actual graph witness whose gap is strictly larger.",
+        "preparer": "site-publication-38d41bc10116effe9e0a6964d7cd03340e50c7bc",
+        "reviewer": "site-review-EF6_MUNDu14LJv5TPKu2GX4RMDKTabPtAV0N-1OWvIg",
+        "source_sha256": "25c41d657fc978b94bf4b49d4e88b0c842dbd49761ec0d0e84d6124b078a4280",
+        "target_digest": "f1d45371b07bb138f9382fb856f312ea1664399707431fcc69d1125e4a9534c9"
+      },
       "source": {
         "authors": [
           "John Haslegrave"
@@ -34,7 +58,7 @@
         "revision": "38d41bc10116effe9e0a6964d7cd03340e50c7bc",
         "sha256": "25c41d657fc978b94bf4b49d4e88b0c842dbd49761ec0d0e84d6124b078a4280"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f1d45371b07bb138f9382fb856f312ea1664399707431fcc69d1125e4a9534c9"
     }
   }

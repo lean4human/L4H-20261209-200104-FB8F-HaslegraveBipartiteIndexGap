@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Bound zero is included. Empty and edgeless graphs have both indices zero and cannot witness even that bound.",
+      "clause": "bounds-and-witness",
+      "conclusion": "The witness for each bound must also satisfy the strict gap condition in the next clause.",
+      "definitions": "Fintype supplies a finite carrier and SimpleGraph supplies an undirected graph with no loops.",
+      "dependencies": "The carrier, finiteness and bipartiteness are expressed with Mathlib Type, Fintype and SimpleGraph.IsBipartite.",
+      "hypotheses": "The witness must satisfy G.IsBipartite. The source admits finite simple graphs of arbitrary order.",
+      "nonvacuity": "Every natural bound requires an actual graph witness. Section 5 cites a gap-one tree, and the fixed TrureTuring declaration supplies a finite bipartite tree for each bound.",
+      "quantifiers": "A universal bound in the natural numbers precedes the existential carrier, finiteness instance and graph. Natural bounds are cofinal among upper bounds.",
+      "scope_and_credit": "John Haslegrave posed Question 5.1 in arXiv:2104.06959v3. Its graph class is all finite simple bipartite graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero gap fails for every natural bound. A gap of one suffices for bound zero and fails for bound one.",
+      "clause": "strict-gap",
+      "conclusion": "Writing bound on the left of strict less-than preserves the source direction, with the difference index first in the subtraction.",
+      "definitions": "Natural division of the sum index plus one by two equals its half rounded upward for either parity.",
+      "dependencies": "The source lower bound guarantees exact natural subtraction on bipartite graphs. Both Lean indices are natural cardinalities.",
+      "hypotheses": "The bipartite lower bound cited on pages 2 and 9 makes the ceiling of half the sum index at most the difference index.",
+      "nonvacuity": "The gap-one tree reported on page 9 witnesses bound zero. The fixed upstream declaration provides a strict witness for every natural bound.",
+      "quantifiers": "For every natural bound, the same graph that satisfies bipartiteness must satisfy this strict inequality.",
+      "scope_and_credit": "Harrington and coauthors supply the bipartite lower bound and the gap-one example cited in Section 5. Haslegrave asks Question 5.1, and the fixed TrureTuring theorem gives its affirmative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty carrier has the empty injective labelling, and a singleton has a labelling with one vertex value.",
+      "clause": "injective-integer-labels",
+      "conclusion": "The helper provides an attained natural count so each subsequent Nat.find selects the minimum of its own counts.",
+      "definitions": "The domain is the graph carrier V, and the codomain is the integers. Function.Injective imposes distinct labels on distinct vertices.",
+      "dependencies": "The witness uses Fintype.equivFin, injectivity of its equivalence and injectivity of the natural-to-integer coercion.",
+      "hypotheses": "Fintype on V provides an enumeration whose finite indices embed injectively into the integers.",
+      "nonvacuity": "Fintype.equivFin and the integer embedding of the finite indices supply an admissible labelling on every finite carrier.",
+      "quantifiers": "For a given finite graph, each index ranges over every injective integer vertex labelling.",
+      "scope_and_credit": "Section 1 on page 1 of Haslegrave specifies injective vertex labellings into the integers for both indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reversing endpoints preserves the label. An edgeless graph yields the empty sum label set.",
+      "clause": "edge-sum-label",
+      "conclusion": "Filtering before taking the image collects exactly the sums occurring on the graph edges.",
+      "definitions": "The label is the integer sum of the endpoint values, and the image records each distinct sum once.",
+      "dependencies": "The construction uses SimpleGraph.Adj, the finite universe of vertex pairs and Finset.image.",
+      "hypotheses": "The endpoints satisfy adjacency, and the minimization restricts the vertex labellings to injections.",
+      "nonvacuity": "Every edge supplies an adjacent pair and contributes its endpoint sum. The finite pair universe therefore enumerates the full edge-label image.",
+      "quantifiers": "Each edge of the fixed graph receives a sum label under each admissible vertex labelling.",
+      "scope_and_credit": "The first displayed edge labelling in Section 1 is the sum labelling used by Haslegrave.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Endpoint reversal preserves the magnitude, which is positive on an edge under an injective labelling.",
+      "clause": "edge-difference-label",
+      "conclusion": "The image contains exactly the magnitudes of the endpoint differences occurring on the graph edges.",
+      "definitions": "Int.natAbs represents the magnitude of the signed endpoint difference as a natural number.",
+      "dependencies": "The construction uses SimpleGraph.Adj, finite filtering and images, and Int.natAbs.",
+      "hypotheses": "The adjacent endpoints lie in the finite carrier, and admissible labellings give them distinct labels.",
+      "nonvacuity": "Each edge contributes one magnitude and an edgeless graph yields the empty difference label set.",
+      "quantifiers": "Each edge of the fixed graph receives an absolute difference under each admissible labelling.",
+      "scope_and_credit": "The second displayed edge labelling in Section 1 specifies absolute differences as used by Haslegrave.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite edge-label image of an edgeless graph is empty for every labelling, giving sum index zero.",
+      "clause": "sum-index",
+      "conclusion": "Nat.find yields the least attainable number of distinct endpoint sums, as in Haslegrave’s definition.",
+      "definitions": "edgeSums takes the finite image of adjacent endpoint pairs under integer addition and card counts distinct outputs.",
+      "dependencies": "The frozen definition at line 31 uses the same edge-sum cardinality and attainable-count predicate as the fixed upstream Nat.find at HaslegraveIndexCore.lean lines 69–72.",
+      "hypotheses": "Adjacency restricts the input pairs to graph edges, and the shared labelling helper restricts the minimization to injections.",
+      "nonvacuity": "Each finite vertex set admits an injective integer labelling, so at least one natural sum count is attained.",
+      "quantifiers": "For each fixed finite graph the sum count is minimized over all injective integer labellings of its vertices.",
+      "scope_and_credit": "Haslegrave’s definition on page 1 credits Harrington and Wong for the sum index. The target follows that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph gives an empty image. On an edge, distinct labels imply a positive absolute difference.",
+      "clause": "difference-index",
+      "conclusion": "Nat.find gives the least attainable number of distinct absolute differences, preserving the separate index in the source.",
+      "definitions": "edgeDiffs takes the finite image under Int.natAbs of the endpoint difference, whose value is invariant under endpoint reversal.",
+      "dependencies": "The frozen definition at line 37 uses the same absolute-difference cardinality and attainable-count predicate as the fixed upstream Nat.find at HaslegraveIndexCore.lean lines 74–77.",
+      "hypotheses": "Adjacent endpoint pairs supply the edges. Injectivity is enforced in the attainable-count predicate.",
+      "nonvacuity": "The finite carrier admits an injective integer labelling and its edge-difference image has a natural cardinality.",
+      "quantifiers": "For each fixed finite graph, the minimum ranges over all injective integer labellings independently of the sum minimizer.",
+      "scope_and_credit": "Haslegrave defines the difference index on page 1 and credits Harrington and coauthors with its introduction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a5920123c13bd8aaabfa7b8fc2b40502d0c31c98dcfd333e3be50f0822e59cf",
+  "repository": "lean4human/L4H-20261209-200104-FB8F-HaslegraveBipartiteIndexGap",
+  "reviewer_operation": "site-review-EF6_MUNDu14LJv5TPKu2GX4RMDKTabPtAV0N-1OWvIg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 5, page 9 of arXiv:2104.06959v3 states Question 5.1 and cites the bipartite lower bound. Section 1, page 1 fixes finite simple graphs and defines the edge labels and both minima. The frozen README and Lean fragments jointly account for the bound followed by a bipartite witness, the strict direction and ceiling, injective integer vertex labels, both edge-label maps, and the separate minima of their distinct-value counts. The bipartite lower bound makes natural subtraction exact and natural bounds are cofinal for unboundedness above. The fixed upstream tree theorem supplies witnesses for precisely this strict inequality over those same counts.",
+  "source_digest": "25c41d657fc978b94bf4b49d4e88b0c842dbd49761ec0d0e84d6124b078a4280",
+  "target_id": "proposition"
+}
